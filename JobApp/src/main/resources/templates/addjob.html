@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Add Job</title>
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/style1.css">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-warning">
+
+    <div class="container">
+
+        <a class="navbar-brand fs-1 fw-medium">
+            Transformers Job Portal Web App
+        </a>
+
+        <ul class="navbar-nav ms-auto">
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/}">
+                    Home
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/viewalljobs}">
+                    All Jobs
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    <h2 class="text-center">
+                        Post a New Job
+                    </h2>
+
+                    <form th:action="@{/handleForm}"
+                          th:object="${jobPost}"
+                          method="post">
+
+                        <div class="mb-2">
+
+                            <label>Post ID</label>
+
+                            <input
+                                    type="text"
+                                    class="form-control"
+                                    th:field="*{postId}"
+                                    required>
+
+                        </div>
+
+                        <div class="mb-2">
+
+                            <label>Post Profile</label>
+
+                            <input
+                                    type="text"
+                                    class="form-control"
+                                    th:field="*{postProfile}"
+                                    required>
+
+                        </div>
+
+                        <div class="mb-2">
+
+                            <label>Description</label>
+
+                            <textarea
+                                    class="form-control"
+                                    th:field="*{postDesc}"
+                                    required>
+</textarea>
+
+                        </div>
+
+                        <div class="mb-2">
+
+                            <label>Experience</label>
+
+                            <input
+                                    type="number"
+                                    class="form-control"
+                                    th:field="*{reqExperience}"
+                                    required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Tech Stack</label>
+
+                            <select
+                                    multiple
+                                    class="form-select"
+                                    th:field="*{postTechStack}">
+
+                                <option value="Java">Java</option>
+                                <option value="JavaScript">JavaScript</option>
+                                <option value="Spring Boot">Spring Boot</option>
+                                <option value="React">React</option>
+                                <option value="Angular">Angular</option>
+                                <option value="Docker">Docker</option>
+                                <option value="Kubernetes">Kubernetes</option>
+                                <option value="AWS">AWS</option>
+                                <option value="Python">Python</option>
+                                <option value="Machine Learning">Machine Learning</option>
+
+                            </select>
+
+                        </div>
+
+                        <button
+                                type="submit"
+                                class="btn btn-primary">
+
+                            Submit
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
