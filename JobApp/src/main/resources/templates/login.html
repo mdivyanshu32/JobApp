@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Transformers JobApp</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="brand-logo" th:href="@{/}">
+                <i class="bi bi-cpu-fill"></i> Transformers JobPortal
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <a th:href="@{/register}" class="btn-glass"><i class="bi bi-person-plus me-1"></i> Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- LOGIN CONTAINER -->
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="form-glass-card">
+                    <div class="text-center mb-4">
+                        <div class="display-6 text-primary mb-2"><i class="bi bi-shield-lock-fill"></i></div>
+                        <h2 class="fw-bold text-white mb-1">Welcome Back</h2>
+                        <p class="text-muted small">Sign in to manage jobs or apply to open engineering roles</p>
+                    </div>
+
+                    <!-- ALERTS -->
+                    <div th:if="${param.error}" class="alert alert-danger alert-dismissible fade show text-white border-0 shadow" style="background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> Invalid username or password.
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                    </div>
+                    <div th:if="${param.logout}" class="alert alert-info alert-dismissible fade show text-white border-0 shadow" style="background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);">
+                        <i class="bi bi-info-circle-fill me-2"></i> You have logged out successfully.
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                    </div>
+                    <div th:if="${message}" class="alert alert-success alert-dismissible fade show text-white border-0 shadow" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                        <i class="bi bi-check-circle-fill me-2"></i> <span th:text="${message}"></span>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                    </div>
+
+                    <!-- LOGIN FORM -->
+                    <form th:action="@{/login}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label-custom">Username</label>
+                            <input type="text" name="username" id="loginUsername" class="form-control form-control-custom" placeholder="e.g. admin or candidate" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label-custom">Password</label>
+                            <input type="password" name="password" id="loginPassword" class="form-control form-control-custom" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn-accent w-100 py-3 text-center fw-bold fs-6"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</button>
+                    </form>
+
+                    <!-- QUICK DEMO FILL BUTTONS -->
+                    <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 text-center">
+                        <p class="text-muted small fw-semibold mb-2">⚡ Instant Demo One-Click Fill:</p>
+                        <div class="d-flex gap-2 justify-content-center">
+                            <button type="button" class="btn-glass btn-sm" onclick="fillDemo('admin', 'admin123')"><i class="bi bi-briefcase-fill text-warning me-1"></i> Demo Recruiter</button>
+                            <button type="button" class="btn-glass btn-sm" onclick="fillDemo('candidate', 'user123')"><i class="bi bi-person-fill text-info me-1"></i> Demo Candidate</button>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-center">
+                        <p class="text-muted small mb-0">Don't have an account? <a th:href="@{/register}" class="text-primary text-decoration-none fw-bold">Register Now</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function fillDemo(username, password) {
+            document.getElementById('loginUsername').value = username;
+            document.getElementById('loginPassword').value = password;
+        }
+    </script>
+</body>
+</html>

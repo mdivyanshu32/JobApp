@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Job Post | Transformers JobApp</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="brand-logo" th:href="@{/}">
+                <i class="bi bi-cpu-fill"></i> Transformers JobPortal
+            </a>
+            <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" th:href="@{/}"><i class="bi bi-house-door me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom active" th:href="@{/viewalljobs}"><i class="bi bi-briefcase me-1"></i> Explore Jobs</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn-post-job" th:href="@{/addjob}"><i class="bi bi-plus-circle me-1"></i> Post a Job</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- FORM CONTAINER -->
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <a th:href="@{'/job/' + ${jobPost.postId}}" class="btn-glass mb-4 d-inline-flex align-items-center gap-2"><i class="bi bi-arrow-left"></i> Cancel Edit</a>
+
+                <div class="form-glass-card">
+                    <h2 class="fw-bold text-white mb-1"><i class="bi bi-pencil-square text-warning me-2"></i>Edit Job Post #<span th:text="${jobPost.postId}">1</span></h2>
+                    <p class="text-muted mb-4">Modify position profile, requirements, or tech stack technologies.</p>
+
+                    <form th:action="@{'/updatejob/' + ${jobPost.postId}}" th:object="${jobPost}" method="post">
+                        
+                        <div class="mb-3">
+                            <label class="form-label-custom">Job Title / Profile Role <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-custom" th:field="*{postProfile}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label-custom">Job Description <span class="text-danger">*</span></label>
+                            <textarea class="form-control form-control-custom" th:field="*{postDesc}" rows="5" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label-custom">Required Experience (in Years) <span class="text-danger">*</span></label>
+                            <input type="number" min="0" max="30" class="form-control form-control-custom" th:field="*{reqExperience}" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label-custom">Required Tech Stack (Hold Ctrl/Cmd to select multiple) <span class="text-danger">*</span></label>
+                            <select multiple class="form-select form-select-custom" th:field="*{postTechStack}" style="height: 160px;" required>
+                                <option value="Java">Java</option>
+                                <option value="Spring Boot">Spring Boot</option>
+                                <option value="JavaScript">JavaScript</option>
+                                <option value="TypeScript">TypeScript</option>
+                                <option value="React">React</option>
+                                <option value="Angular">Angular</option>
+                                <option value="Node.js">Node.js</option>
+                                <option value="Python">Python</option>
+                                <option value="Machine Learning">Machine Learning</option>
+                                <option value="Docker">Docker</option>
+                                <option value="Kubernetes">Kubernetes</option>
+                                <option value="AWS">AWS</option>
+                                <option value="PostgreSQL">PostgreSQL</option>
+                                <option value="Flutter">Flutter</option>
+                            </select>
+                        </div>
+
+                        <div class="d-flex gap-3 mt-4">
+                            <button type="submit" class="btn-accent flex-grow-1 py-3"><i class="bi bi-save-fill me-2"></i>Save Changes</button>
+                            <a th:href="@{'/job/' + ${jobPost.postId}}" class="btn-glass py-3 px-4">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer-custom text-center">
+        <div class="container">
+            <p class="mb-1 fw-semibold text-white">Transformers JobApp &copy; 2026. Built with Spring Boot &amp; Modern Frontend.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>
